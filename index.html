@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitobxon kundaligi</title>
+<meta name="claude:search" content="Animatsiyali web taqdimot: o‘nta kitob haqida kitobxon kundaligi. Har bir slaydda muallif, asar nomi, iqtibos va kitobxon izohi, aylanib turgan 3D kitob bilan. Sutrang va jigarrang kutubxona uslubida, slaydlar orasida Morph o‘tishiga o‘xshash animatsiya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--milk:#F5EEE2;--cream:#ECDFC9;--parch:#E0CBA8;--walnut:#2B1D15;--brown:#5B3F2C;--caramel:#A8774C;--gold:#C79B5E;--ink:#2B1D15}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1E140E;overflow:hidden}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#vp{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:relative;width:1600px;height:900px;transform-origin:center;background:var(--milk);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.serif{font-family:"Playfair Display",Georgia,serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+
+<style>
+/* paper grain and warm light on every slide */
+#stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(120% 90% at 50% 10%,rgba(255,250,240,.7),transparent 60%),
+ repeating-linear-gradient(0deg,rgba(91,63,44,.025) 0 2px,transparent 2px 5px)}
+section{position:absolute;inset:0;visibility:hidden;z-index:1}
+section.on{visibility:visible}
+.a{position:absolute}
+/* wooden bars: the shelves that glide between slides */
+.bar{background:linear-gradient(90deg,#3A281C,#5B3F2C 30%,#6E4C34 55%,#4A3222);border-radius:6px;
+ box-shadow:inset 0 0 0 1px rgba(255,220,170,.08),0 18px 40px rgba(43,29,21,.25)}
+.bar::after{content:"";position:absolute;inset:0;border-radius:inherit;
+ background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(0,0,0,.08) 22px 23px,transparent 23px 41px,rgba(255,230,190,.05) 41px 42px)}
+.bar.lt{background:linear-gradient(90deg,#B98A5C,#CFA577 40%,#B27F52)}
+.glow{border-radius:50%;background:radial-gradient(circle,rgba(255,228,180,.85),rgba(255,214,150,0) 68%)}
+.lbl{font-size:15px;letter-spacing:.02em;color:var(--caramel);font-weight:600}
+.hint{position:absolute;bottom:36px;left:0;right:0;text-align:center;font-size:15px;color:#9B7A5C}
+</style>
+
+<!-- 0 · blank page with a faint mark, as in the sample's white opening -->
+<section data-n="0">
+ <div class="a glow" data-k="glow" style="left:550px;top:200px;width:500px;height:500px;opacity:.35"></div>
+ <svg class="a" data-k="mark" style="left:740px;top:390px;width:120px;height:120px;opacity:.13" viewBox="0 0 64 64" fill="none" stroke="#5B3F2C" stroke-width="2.4" stroke-linejoin="round"><path d="M32 16c-6-5-15-6-24-5v36c9-1 18 0 24 5 6-5 15-6 24-5V11c-9-1-18 0-24 5z"/><path d="M32 16v36"/></svg>
+ <p class="hint">Boshlash uchun bosing yoki → tugmasi</p>
+</section>
+
+<style>
+.t-title{left:0;right:0;top:470px;text-align:center;font-size:88px;line-height:1;font-weight:800;color:var(--walnut);letter-spacing:.01em}
+.t-sub{left:0;right:0;top:600px;text-align:center;font-size:24px;color:var(--brown)}
+.t-sub b{color:var(--caramel);font-weight:700}
+.t-sign{left:0;right:0;top:812px;text-align:center;font-size:15px;color:#8A6A4E}
+</style>
+<!-- 1 · title -->
+<section data-n="1">
+ <div class="a bar" data-k="b1" style="left:60px;top:-20px;width:120px;height:940px"></div>
+ <div class="a bar" data-k="b2" style="left:196px;top:-20px;width:70px;height:940px;opacity:.85"></div>
+ <div class="a bar" data-k="b3" style="left:1334px;top:-20px;width:70px;height:940px;opacity:.85"></div>
+ <div class="a bar" data-k="b4" style="left:1420px;top:-20px;width:120px;height:940px"></div>
+ <div class="a glow" data-k="glow" style="left:500px;top:40px;width:600px;height:600px"></div>
+ <svg class="a" data-k="mark" style="left:700px;top:170px;width:200px;height:200px" viewBox="0 0 64 64" fill="none" stroke="#5B3F2C" stroke-width="2.2" stroke-linejoin="round"><path d="M32 16c-6-5-15-6-24-5v36c9-1 18 0 24 5 6-5 15-6 24-5V11c-9-1-18 0-24 5z" fill="#F5EEE2"/><path d="M32 16v36"/><path d="M13 20c5-.4 10 .4 14 2.5M13 27c5-.4 10 .4 14 2.5M13 34c5-.4 10 .4 14 2.5M37 22.5c4-2.1 9-2.9 14-2.5M37 29.5c4-2.1 9-2.9 14-2.5" stroke="#A8774C" stroke-width="1.6"/></svg>
+ <h1 class="a t-title serif" data-d="1">KITOBXON KUNDALIGI</h1>
+ <p class="a t-sub" data-d="2">Men o‘qigan <b>10 ta kitob</b>: muallif, asar, iqtibos va taassurot</p>
+ <p class="a t-sign" data-d="3">Kimsanboyev M · TS 09/29</p>
+</section>
+
+<style>
+.strip{display:flex;gap:18px;height:250px}
+.strip img{height:250px;border-radius:6px;box-shadow:0 10px 24px rgba(43,29,21,.3);filter:sepia(.25) saturate(.85)}
+.drift{animation:drift 40s linear infinite}
+.drift.r{animation-direction:reverse}
+@keyframes drift{to{transform:translateX(-1050px)}}
+.stats{left:120px;right:120px;top:340px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stats b{display:block;font-family:"Playfair Display",serif;font-size:96px;line-height:1;color:var(--caramel)}
+.stats span{display:block;margin-top:14px;font-size:20px;font-weight:600;color:var(--walnut)}
+.veil{left:0;right:0;top:300px;height:300px;background:linear-gradient(transparent,var(--milk) 22%,var(--milk) 78%,transparent)}
+</style>
+<!-- 2 · numbers, covers drifting behind like the sample's photo strip -->
+<section data-n="2">
+ <div class="a" data-k="st1" style="left:0;top:30px;width:3200px"><div class="strip drift" id="s1"></div></div>
+ <div class="a" data-k="st2" style="left:-500px;top:620px;width:3200px"><div class="strip drift r" id="s2"></div></div>
+ <div class="a veil" data-d="0"></div>
+ <div class="a stats" data-d="1">
+  <div><b data-c="10">10</b><span>kitob</span></div>
+  <div><b data-c="7">7</b><span>muallif</span></div>
+  <div><b data-c="3">3</b><span>mamlakat adiblari</span></div>
+  <div><b data-c="4">4</b><span>asar Omina Shenliko‘g‘lidan</span></div>
+ </div>
+</section>
+
+<style>
+.fan{left:330px;top:70px;width:940px;height:330px}
+.fan img{position:absolute;top:0;height:300px;border-radius:5px;box-shadow:0 14px 30px rgba(43,29,21,.35)}
+.ab-k{left:0;right:0;top:440px;text-align:center}
+.ab-t{left:200px;right:200px;top:478px;text-align:center;font-size:64px;line-height:1.08;font-weight:700;color:var(--walnut)}
+.ab-p{left:330px;right:330px;top:650px;text-align:center;font-size:19px;line-height:1.6;color:var(--brown)}
+</style>
+<!-- 3 · about -->
+<section data-n="3">
+ <div class="a bar lt" data-k="b1" style="left:0;top:-20px;width:46px;height:940px"></div>
+ <div class="a bar lt" data-k="b4" style="left:1554px;top:-20px;width:46px;height:940px"></div>
+ <div class="a fan" id="fan" data-d="0"></div>
+ <p class="a ab-k lbl" data-d="1">Kundalik haqida</p>
+ <h2 class="a ab-t serif" data-d="2">Har bir kitob qalbda qolgan bir sahifa</h2>
+ <p class="a ab-p" data-d="3">Bu kundalikda o‘qigan o‘nta kitobim jamlangan. Har biri uchun muallif, asar nomi, kitobdan menga eng ta’sir qilgan iqtibos va kitobxon sifatidagi qisqa izohim berilgan.</p>
+</section>
+
+<style>
+/* book slides */
+.pan{border-radius:28px;background:linear-gradient(160deg,#B88658,#9A6A42 60%,#7E5435);box-shadow:inset 0 0 0 1px rgba(255,230,190,.18),0 30px 60px rgba(43,29,21,.28)}
+.pan::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(70% 55% at 50% 42%,rgba(255,236,200,.45),transparent 70%)}
+.num{font-family:"Playfair Display",serif;font-weight:800;font-size:150px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(245,238,226,.55)}
+.spines{display:flex;flex-direction:column;gap:6px}
+.spines i{display:block;height:var(--h);border-radius:3px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.b3d{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(43,29,21,.32),inset 0 0 0 1px rgba(255,230,190,.2);perspective:1600px}
+.b3d img{width:100%;height:100%;object-fit:cover;display:block;animation:bob 7s ease-in-out infinite}
+@keyframes bob{50%{transform:scale(1.04) translateY(-6px)}}
+/* old CSS 3D book (unused) */
+.scene{perspective:1600px}
+.bk{position:absolute;left:50%;top:50%;width:300px;height:465px;margin:-240px 0 0 -150px;transform-style:preserve-3d;animation:sway 7s ease-in-out infinite}
+.bk>*{position:absolute;backface-visibility:hidden}
+.bk .fr{inset:0;transform:translateZ(22px);border-radius:2px 6px 6px 2px;overflow:hidden;box-shadow:inset 6px 0 10px rgba(0,0,0,.25)}
+.bk .fr img{width:100%;height:100%;object-fit:cover;display:block}
+.bk .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.28) 48%,rgba(255,255,255,0) 62%);mix-blend-mode:screen}
+.bk .sp{left:-22px;top:0;width:44px;height:100%;transform:rotateY(-90deg);transform-origin:center;background:linear-gradient(90deg,#2A1B12,#4C3324 50%,#2A1B12)}
+.bk .pg{right:-22px;top:4px;width:44px;height:calc(100% - 8px);transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#FBF6EC 0 2px,#E5D9C3 2px 3px)}
+.bk .tp{left:2px;top:-22px;width:calc(100% - 6px);height:44px;transform:rotateX(90deg);background:repeating-linear-gradient(0deg,#FBF6EC 0 2px,#E5D9C3 2px 3px)}
+.bk .bc{inset:0;transform:rotateY(180deg) translateZ(22px);background:#3A281C;border-radius:6px 2px 2px 6px}
+.shadow{position:absolute;left:50%;bottom:58px;width:300px;height:40px;margin-left:-150px;border-radius:50%;background:radial-gradient(rgba(43,29,21,.55),transparent 70%);animation:shd 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateY(-8px) rotateX(8deg) rotateY(-32deg)}50%{transform:translateY(8px) rotateX(4deg) rotateY(-14deg)}}
+@keyframes shd{0%,100%{transform:scale(.9);opacity:.7}50%{transform:scale(1);opacity:1}}
+.auth{left:700px;top:150px;font-size:22px;font-weight:700;color:var(--caramel)}
+.ttl{left:700px;top:186px;width:800px;font-size:80px;line-height:1.04;font-weight:800;color:var(--walnut)}
+.q{left:700px;width:800px;padding:36px 44px 36px 96px;background:#FBF6EC;border-radius:18px;box-shadow:0 14px 34px rgba(91,63,44,.12)}
+.q::before{content:"“";position:absolute;left:26px;top:-6px;font-family:"Playfair Display",serif;font-size:120px;line-height:1;color:var(--gold)}
+.q p{font-family:"Playfair Display",serif;font-style:italic;font-size:27px;line-height:1.4;color:var(--walnut)}
+.q p.empty{font-family:Manrope,sans-serif;font-style:normal;font-size:20px;color:#A88B70}
+.q small{display:block;margin-top:10px;font-size:14px;color:#8A6A4E}
+.iz{left:700px;width:800px}
+.iz .lbl{display:block;margin-bottom:10px;font-size:17px}
+.iz p{font-size:23px;line-height:1.6;color:var(--brown)}
+.meta{left:700px;top:820px;font-size:15px;color:#9B7A5C}
+</style>
+<div id="books"></div>
+
+<style>
+.shelf{left:90px;right:90px;top:300px;height:330px;display:flex;align-items:flex-end;justify-content:center;gap:10px}
+.shelf img{height:196px;border-radius:4px;box-shadow:0 12px 24px rgba(43,29,21,.4);transition:transform .4s}
+.shelf img:hover{transform:translateY(-14px)}
+.plank{left:80px;right:80px;top:628px;height:34px}
+.f-t{left:0;right:0;top:120px;text-align:center;font-size:84px;font-weight:800;color:var(--walnut)}
+.f-s{left:0;right:0;top:712px;text-align:center;font-size:22px;color:var(--brown)}
+</style>
+<!-- 14 · closing shelf -->
+<section data-n="14">
+ <div class="a glow" data-k="glow" style="left:400px;top:-150px;width:800px;height:700px"></div>
+ <h2 class="a f-t serif" data-d="0">Mutolaa davom etadi</h2>
+ <div class="a shelf" id="shelf" data-d="1"></div>
+ <div class="a bar plank" data-k="b1"></div>
+ <p class="a f-s" data-d="2">E’tiboringiz uchun rahmat!</p>
+</section>
+
+<style>
+#ui{position:absolute;left:0;right:0;bottom:0;height:6px;z-index:5;background:rgba(91,63,44,.12)}
+#pr{height:100%;width:0;background:var(--caramel);transition:width .6s ease}
+#ctl{position:absolute;right:22px;top:20px;z-index:6;display:flex;gap:8px;opacity:0;transition:opacity .3s}
+#stage:hover #ctl{opacity:1}
+#ctl button{width:44px;height:44px;border:0;border-radius:12px;background:rgba(43,29,21,.72);color:#F5EEE2;font:600 18px Manrope,sans-serif;cursor:pointer}
+#ctl button:focus-visible{outline:3px solid var(--gold)}
+#cnt{position:absolute;left:24px;top:24px;z-index:6;font-size:14px;font-weight:700;color:rgba(91,63,44,.55)}
+</style>
+<div id="cnt"></div>
+<div id="ctl"><button id="bp" aria-label="Oldingi slayd">←</button><button id="bn" aria-label="Keyingi slayd">→</button><button id="bf" aria-label="To‘liq ekran">⛶</button></div>
+<div id="ui"><div id="pr"></div></div>
+</div></div>
+
+<script>
+{
+// ===== Kitoblar. Iqtiboslarni "iq" ga yozing =====
+const B=[
+ {a:"Akrom Malik",t:"Jangchi",j:"Tarixiy-badiiy qissa",
+  iq:"",
+  iz:"Qissa meni qadim Falastin va Shom o‘lkalariga olib ketdi. Roqibning sinovlari orqali sabr va matonat har qanday zulmdan kuchliroq ekanini angladim. Oddiy cho‘pon Tolutning zolim Jolut ustidan g‘alabasi iymon qudrati haqidagi eng yorqin saboq bo‘ldi."},
+ {a:"Omina Shenliko‘g‘li",t:"Dor ostidagi odam",j:"Qissa, 1949-yil voqealari asosida",
+  iq:"",
+  iz:"Haqiqiy voqea asosida yozilgan bu asarni o‘qir ekanman, goh kulib, goh ko‘zimga yosh oldim. E’tiqodi mustahkam inson eng og‘ir sinovda ham o‘zligini yo‘qotmasligini ko‘rdim."},
+ {a:"Shayx Muhammad Sodiq Muhammad Yusuf",t:"Din nasihatdir",j:"Islomning madori bo‘lgan hadislar",
+  iq:"",
+  iz:"Kitob Islomning tayanchi bo‘lgan hadislarni sodda va tushunarli sharhlab beradi. Ayniqsa behuda ishlarni tark qilish haqidagi qism vaqtimni qanday sarflayotganimni qayta o‘ylashga majbur qildi."},
+ {a:"Ali Jobir Fayfiy",t:"Chunki sen Allohsan...",j:"Ma’rifiy asar",
+  iq:"",
+  iz:"Muallif o‘quvchini Allohning go‘zal ismlari orqali yettinchi osmonga safarga chorlaydi. Har bir bob qalbimga taskin berdi va qiyin damlarda yolg‘iz emasligimni eslatdi."},
+ {a:"Oiz al-Qarniy",t:"O‘kinma",j:"Ma’rifiy asar",
+  iq:"",
+  iz:"Tushkun kunlarimda qo‘limga olgan kitob. Muallif g‘am-tashvishni yengishga, boriga shukr qilishga va umidni yo‘qotmaslikka chorlaydi. Har sahifasi qalbga malham."},
+ {a:"Yavuz Bahodiro‘g‘li",t:"Yonayotgan Buxoro",j:"Tarixiy roman",
+  iq:"",
+  iz:"Xorazmshohlar saltanatining qanday qulaganini o‘qib, tarix shunchaki sanalar emas, saboq ekanini his qildim. Buxoro va Samarqanddek ilm markazlarining vayron bo‘lishi ichki nizo va g‘aflatning achchiq oqibati."},
+ {a:"A’zam Hoshimiy",t:"Alvido, vatan",j:"Avtobiografik asar",
+  iq:"",
+  iz:"Qatag‘on yillarida vatanni tark etishga majbur bo‘lgan insonning o‘z boshidan kechirganlari. Kitob vatan va ozodlik qadrini butunlay boshqacha his qildirdi."},
+ {a:"Omina Shenliko‘g‘li",t:"Imomning maniken qizi",j:"Roman",
+  iq:"",
+  iz:"Imomning qizi Fotimaning noshukrlikdan shukronalikka qaytgan yo‘li meni chuqur o‘ylantirdi. Ota mehri va sabr adashgan qalbni ham to‘g‘ri yo‘lga qaytara olishiga ishondim."},
+ {a:"Omina Shenliko‘g‘li",t:"Bir olima qiz bor edi",j:"Roman",
+  iq:"",
+  iz:"Iymoni va sevgisi orasida qolgan qizning qat’iyati menga o‘rnak bo‘ldi. Asar insonning tashqi qiyofasi emas, siyrati muhimligini, niqob ortidagi asl yuzni ko‘ra bilishni o‘rgatadi."},
+ {a:"Omina Shenliko‘g‘li",t:"Iskanja",j:"Roman",
+  iq:"",
+  iz:"Bir uyg‘ur oilasi boshidan kechirgan qiynoqlar misolida butun bir millatning dardini his qildim. Kitob o‘zlikni, dinni va milliy ildizlarni asrash qanchalik qimmatga tushishini ko‘rsatadi."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img=i=>`c${String(i+1).padStart(2,'0')}.jpg`;
+const SP=['#5B3F2C','#A8774C','#3A281C','#C79B5E','#7E5435','#E0CBA8','#4C3324','#B88658'];
+const spines=k=>Array.from({length:14},(_,i)=>`<i style="--h:${46+((i*37+k*11)%5)*12}px;--c:${SP[(i+k)%SP.length]}"></i>`).join('');
+
+document.getElementById('books').innerHTML=B.map((b,i)=>{
+ const long=b.t.length>18;
+ const qTop=long?400:330, izTop=qTop+(b.iq?230:175);
+ return `<section data-n="${4+i}">
+ <div class="a pan" data-k="b1" style="left:80px;top:80px;width:540px;height:740px"></div>
+ <div class="a num" data-d="1" style="left:118px;top:100px">${String(i+1).padStart(2,'0')}</div>
+ <div class="a b3d" data-k="book" data-swap="1" style="left:80px;top:80px;width:540px;height:740px"><img src="b${String(i+1).padStart(2,'0')}.jpg" alt="${esc(b.t)} — 3D kitob"></div>
+ <div class="a spines" data-k="b4" style="left:1548px;top:40px;width:22px;height:820px">${spines(i)}</div>
+ <p class="a auth" data-d="1">${esc(b.a)}</p>
+ <h2 class="a ttl serif" data-d="2" style="${long?'font-size:68px':''}">${esc(b.t)}</h2>
+ <blockquote class="a q" data-d="3" style="top:${qTop}px">${b.iq?`<p>${esc(b.iq)}</p>`:`<p class="empty">Kitobdan tanlangan iqtibos shu yerga qo‘yiladi</p>`}</blockquote>
+ <div class="a iz" data-d="4" style="top:${izTop}px"><span class="lbl">Kitobxon izohi</span><p>${esc(b.iz)}</p></div>
+ <p class="a meta" data-d="5">${esc(b.j)}</p>
+</section>`}).join('');
+
+const strip=(off)=>Array.from({length:20},(_,k)=>`<img src="${img((k+off)%10)}" alt="">`).join('');
+document.getElementById('s1').innerHTML=strip(0);
+document.getElementById('s2').innerHTML=strip(5);
+document.getElementById('fan').innerHTML=[0,3,5,7,9].map((k,j)=>`<img src="${img(k)}" alt="" style="left:${j*175+20}px;transform:rotate(${(j-2)*5}deg) translateY(${Math.abs(j-2)*14}px);z-index:${5-Math.abs(j-2)}">`).join('');
+document.getElementById('shelf').innerHTML=B.map((b,i)=>`<img src="${img(i)}" alt="${esc(b.t)}" title="${esc(b.t)}">`).join('');
+
+// ===== stage scaling =====
+const st=document.getElementById('stage');let S=1;
+const fit=()=>{S=Math.min(innerWidth/1600,innerHeight/900);st.style.transform=`scale(${S})`};
+addEventListener('resize',fit);fit();
+
+// ===== morph engine =====
+const secs=[...st.querySelectorAll('section')].sort((x,y)=>x.dataset.n-y.dataset.n);
+let cur=-1,busy=false,pend=null;
+const rel=el=>{const r=el.getBoundingClientRect(),s=st.getBoundingClientRect();return{x:(r.left-s.left)/S,y:(r.top-s.top)/S,w:r.width/S,h:r.height/S}};
+const E='cubic-bezier(.65,0,.25,1)';
+function count(sec){sec.querySelectorAll('[data-c]').forEach(b=>{const n=+b.dataset.c,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+function go(n,dir){
+ if(n<0||n>=secs.length||n===cur)return;if(busy){pend=[n,dir];return}
+ const old=secs[cur],nw=secs[n];busy=true;
+ const oldK={};if(old)old.querySelectorAll('[data-k]').forEach(e=>{oldK[e.dataset.k]={el:e,r:rel(e),o:getComputedStyle(e).opacity}});
+ nw.classList.add('on');
+ const used=new Set();
+ nw.querySelectorAll('[data-k]').forEach(e=>{
+  const m=oldK[e.dataset.k];
+  if(m&&!e.dataset.swap){used.add(e.dataset.k);const r=rel(e);
+   e.animate([{transform:`translate(${m.r.x-r.x}px,${m.r.y-r.y}px) scale(${m.r.w/r.w},${m.r.h/r.h})`,transformOrigin:'0 0',opacity:m.o},{transform:'none',transformOrigin:'0 0'}],{duration:1100,easing:E});
+   m.el.style.visibility='hidden';
+  }else if(e.dataset.swap){
+   e.animate([{transform:`translateX(${(dir||1)*120}px) rotateY(${(dir||1)*-70}deg) scale(.8)`,opacity:0},{transform:'none',opacity:1}],{duration:1000,delay:250,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+  }else{
+   e.animate([{opacity:0,transform:'scale(1.06)'},{opacity:getComputedStyle(e).opacity,transform:'none'}],{duration:900,easing:E,fill:'backwards'});
+  }
+ });
+ nw.querySelectorAll('[data-d]').forEach(e=>{
+  const d=+e.dataset.d;
+  e.animate([{opacity:0,transform:`translateY(${34*(dir||1)}px)`,filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:800,delay:300+d*120,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+ });
+ if(old){
+  old.querySelectorAll('[data-k]').forEach(e=>{if(!used.has(e.dataset.k)){
+   if(e.dataset.swap)e.animate([{transform:'none',opacity:1},{transform:`translateX(${-(dir||1)*140}px) rotateY(${(dir||1)*70}deg) scale(.8)`,opacity:0}],{duration:600,easing:'ease-in',fill:'forwards'});
+   else e.animate([{opacity:getComputedStyle(e).opacity},{opacity:0}],{duration:500,fill:'forwards'});}});
+  old.querySelectorAll('[data-d],.hint').forEach(e=>e.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateY(${-24*(dir||1)}px)`}],{duration:450,easing:'ease-in',fill:'forwards'}));
+ }
+ cur=n;count(nw);
+ document.getElementById('pr').style.width=(n/(secs.length-1)*100)+'%';
+ document.getElementById('cnt').textContent=n?`${n} / ${secs.length-1}`:'';
+ setTimeout(()=>{if(old){old.classList.remove('on');old.querySelectorAll('*').forEach(e=>{e.getAnimations().forEach(a=>{if(!a.effect||a.effect.getTiming().iterations!==Infinity)a.cancel()});e.style.visibility=''})}busy=false;if(pend){const[p,d]=pend;pend=null;go(p,d)}},1150);
+}
+const next=()=>go(cur+1,1),prev=()=>go(cur-1,-1);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}else if(e.key==='Home')go(0,-1);else if(e.key==='End')go(secs.length-1,1)});
+st.addEventListener('click',e=>{if(e.target.closest('#ctl'))return;(e.clientX<innerWidth*0.3?prev:next)()});
+document.getElementById('bn').onclick=next;document.getElementById('bp').onclick=prev;
+document.getElementById('bf').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(_){}};
+let tx=0;st.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+st.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)(dx<0?next:prev)()});
+go(0,1);
+}
+</script>
+</body>
+</html>
