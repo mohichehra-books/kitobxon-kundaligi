@@ -173,6 +173,59 @@ section.on{visibility:visible}
 #ctl button:focus-visible{outline:3px solid var(--gold)}
 #cnt{position:absolute;left:24px;top:24px;z-index:6;font-size:14px;font-weight:700;color:rgba(91,63,44,.55)}
 </style>
+<style>
+/* ===== telefon (tik) ko'rinishi: 900x1600 sahna ===== */
+#stage.m .hint{bottom:90px;font-size:24px}
+#stage.m #cnt{font-size:22px;left:34px;top:34px}
+#stage.m #ui{height:10px}
+/* 0 */
+#stage.m [data-n="0"] .glow{left:200px!important;top:560px!important}
+#stage.m [data-n="0"] svg{left:390px!important;top:750px!important}
+/* 1 */
+#stage.m [data-n="1"] [data-k=b1]{left:20px!important;width:64px!important}
+#stage.m [data-n="1"] [data-k=b2]{left:100px!important;width:36px!important}
+#stage.m [data-n="1"] [data-k=b3]{left:764px!important;width:36px!important}
+#stage.m [data-n="1"] [data-k=b4]{left:816px!important;width:64px!important}
+#stage.m [data-n="1"] .glow{left:150px!important;top:150px!important}
+#stage.m [data-n="1"] svg{left:350px!important;top:300px!important}
+#stage.m .t-title{top:680px;font-size:92px;line-height:1.04;padding:0 150px}
+#stage.m .t-sub{top:960px;font-size:30px;padding:0 160px;line-height:1.4}
+#stage.m .t-sign{top:1440px;font-size:24px}
+/* 2 */
+#stage.m [data-n="2"] [data-k=st1]{top:40px!important;left:0!important}
+#stage.m [data-n="2"] [data-k=st2]{top:1310px!important;left:-500px!important}
+#stage.m .veil{top:420px;height:760px}
+#stage.m .stats{left:60px;right:60px;top:520px;grid-template-columns:1fr 1fr;gap:70px 20px}
+#stage.m .stats b{font-size:130px}
+#stage.m .stats span{font-size:28px;margin-top:10px}
+/* 3 */
+#stage.m [data-n="3"] [data-k=b1]{left:0!important;width:30px!important}
+#stage.m [data-n="3"] [data-k=b4]{left:870px!important;width:30px!important}
+#stage.m .fan{left:20px;top:140px;zoom:.92}
+#stage.m .ab-k{top:560px;font-size:24px}
+#stage.m .ab-t{left:80px;right:80px;top:610px;font-size:68px}
+#stage.m .ab-p{left:90px;right:90px;top:900px;font-size:30px}
+/* 4-13 */
+#stage.m .pan,#stage.m .b3d{left:70px!important;top:50px!important;width:760px!important;height:830px!important}
+#stage.m .num{left:110px!important;top:70px!important;font-size:130px}
+#stage.m .spines{left:858px!important;top:40px!important;width:26px!important;height:1520px!important;justify-content:space-between}
+#stage.m .auth{left:70px;top:920px;font-size:28px}
+#stage.m .ttl{left:70px;top:965px;width:760px;font-size:68px!important}
+#stage.m .q{left:70px;width:760px;top:1085px!important;padding:30px 36px 30px 88px}
+#stage.m .q p{font-size:25px}
+#stage.m .q p.empty{font-size:22px}
+#stage.m .iz{left:70px;width:760px;top:1300px!important}
+#stage.m .iz .lbl{font-size:22px}
+#stage.m .iz p{font-size:23px;line-height:1.55}
+#stage.m .meta{left:70px;top:1545px;font-size:20px}
+/* 14 */
+#stage.m [data-n="14"] .glow{left:50px!important;top:-100px!important;width:800px!important;height:800px!important}
+#stage.m .f-t{top:200px;font-size:78px;padding:0 70px;line-height:1.1}
+#stage.m .shelf{left:40px;right:40px;top:520px;height:auto;flex-wrap:wrap;align-items:flex-end;align-content:flex-start;gap:30px 14px}
+#stage.m .shelf img{height:230px}
+#stage.m .plank{display:none}
+#stage.m .f-s{top:1180px;font-size:34px}
+</style>
 <div id="cnt"></div>
 <div id="ctl"><button id="bp" aria-label="Oldingi slayd">←</button><button id="bn" aria-label="Keyingi slayd">→</button><button id="bf" aria-label="To‘liq ekran">⛶</button></div>
 <div id="ui"><div id="pr"></div></div>
@@ -241,7 +294,7 @@ document.getElementById('shelf').innerHTML=B.map((b,i)=>`<img src="${img(i)}" al
 
 // ===== stage scaling =====
 const st=document.getElementById('stage');let S=1;
-const fit=()=>{S=Math.min(innerWidth/1600,innerHeight/900);st.style.transform=`scale(${S})`};
+const fit=()=>{const m=innerWidth/innerHeight<0.95;st.classList.toggle('m',m);const W=m?900:1600,H=m?1600:900;st.style.width=W+'px';st.style.height=H+'px';S=Math.min(innerWidth/W,innerHeight/H);st.style.position='absolute';st.style.left='50%';st.style.top='50%';st.style.transform=`translate(-50%,-50%) scale(${S})`};
 addEventListener('resize',fit);fit();
 
 // ===== morph engine =====
